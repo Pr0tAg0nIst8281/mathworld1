@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math World: Legend of Numbers</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body {
+      margin: 0;
+      background-color: #101010;
+      font-family: "Press Start 2P", monospace;
+      color: #fff;
+      overflow: hidden;
+    }
+    #gameCanvas {
+      display: block;
+      margin: auto;
+      background: linear-gradient(#202040, #101010);
+    }
+    #title {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    #startButton {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 12px 30px;
+      background: #2e8b57;
+      color: white;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    #startButton:hover {
+      background: #3cb371;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+  <div id="title">Math World: Legend of Numbers</div>
+  <button id="startButton">Start Game</button>
+
+  <audio id="bgm" loop autoplay>
+    <source src="assets/music/calm-ambient.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const startButton = document.getElementById('startButton');
+    const bgm = document.getElementById('bgm');
+
+    let player = { x: 380, y: 280, speed: 3 };
+    let keys = {};
+
+    document.addEventListener('keydown', e => keys[e.key] = true);
+    document.addEventListener('keyup', e => keys[e.key] = false);
+
+    function drawPlayer() {
+      ctx.fillStyle = '#00ff99';
+      ctx.fillRect(player.x, player.y, 20, 20);
+    }
+
+    function update() {
+      if (keys['ArrowUp']) player.y -= player.speed;
+      if (keys['ArrowDown']) player.y += player.speed;
+      if (keys['ArrowLeft']) player.x -= player.speed;
+      if (keys['ArrowRight']) player.x += player.speed;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawPlayer();
+      requestAnimationFrame(update);
+    }
+
+    startButton.onclick = () => {
+      startButton.style.display = 'none';
+      document.getElementById('title').style.display = 'none';
+      bgm.play();
+      update();
+    };
+  </script>
+</body>
+</html>
